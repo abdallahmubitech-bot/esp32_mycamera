@@ -1,0 +1,15 @@
+name: flutter_mjpeg
+description: Local Dart 3 compatible fork of the flutter_mjpeg 2.0.4 widget package.
+version: 2.0.4
+publish_to: none
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_hooks: ^0.20.5
+  http: ^1.2.2
+  visibility_detector: ^0.4.0

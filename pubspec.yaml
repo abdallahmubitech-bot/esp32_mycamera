@@ -1,0 +1,32 @@
+name: campulse
+description: ESP32-CAM live monitor and smart controller.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_mjpeg: ^2.0.4
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  gal: ^2.3.0
+  google_fonts: ^6.2.1
+  flutter_riverpod: ^2.6.1
+
+dependency_overrides:
+  # Upstream 2.0.4 declares a pre-Dart-3 upper SDK bound; keep its API while
+  # using a locally constrained, Dart 3 compatible copy.
+  flutter_mjpeg:
+    path: third_party/flutter_mjpeg
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

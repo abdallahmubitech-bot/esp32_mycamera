@@ -1,0 +1,58 @@
+name: Build CamPulse APK
+
+on:
+  push:
+    branches:
+      - arena/50b23ebb-esp32-mycamera
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build Android release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform scaffold
+        shell: bash
+        run: |
+          cp android/app/src/main/AndroidManifest.xml "$RUNNER_TEMP/CamPulse-AndroidManifest.xml"
+          flutter create --project-name campulse --org com.campulse --platforms=android "$RUNNER_TEMP/campulse-platform"
+          rm -rf android
+          cp -R "$RUNNER_TEMP/campulse-platform/android" ./android
+          cp "$RUNNER_TEMP/CamPulse-AndroidManifest.xml" android/app/src/main/AndroidManifest.xml
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: campulse-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
